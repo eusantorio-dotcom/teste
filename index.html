@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris Vicari — Psicóloga | Ribeirão Preto & Online</title>
+  <meta name="description" content="Psicologia clínica em Ribeirão Preto e atendimento online. Um espaço sensível e rigoroso para compreender sua história e construir novas possibilidades.">
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="Iris Vicari — Psicóloga">
+  <meta property="og:description" content="Um espaço para compreender sua história e construir novas possibilidades. Atendimento em Ribeirão Preto, SP e Online.">
+  <meta property="og:type" content="website">
+
+  <!-- Tipografia: Cormorant Garamond (Serif Display Editorial) & DM Sans (Interface) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       01. DESIGN SYSTEM — CSS TOKENS
+       ========================================================================== */
+    :root {
+      /* Paleta de Cores Estrita */
+      --color-forest-ink: #263B35;       /* ~19% Dark contrast & strong visual sections */
+      --color-muted-sage: #829487;       /* ~12% Secondary accent & subtle backgrounds */
+      --color-pale-celadon: #DCE4D9;     /* ~22% Soft surfaces and transitions */
+      --color-warm-porcelain: #F5F1E9;   /* ~42% Primary warm background */
+      --color-soft-terracotta: #BD8D75;  /* ~5%  Rare accent for selected interactions */
+      --color-graphite: #30312F;         /* Main body text */
+      --color-pure-white: #FFFFFF;
+
+      /* Tons de Apoio Derivados */
+      --color-forest-ink-light: #324D46;
+      --color-forest-ink-subtle: rgba(38, 59, 53, 0.06);
+      --color-terracotta-subtle: rgba(189, 141, 117, 0.12);
+      --color-border-subtle: rgba(48, 49, 47, 0.1);
+      --color-border-forest: rgba(38, 59, 53, 0.15);
+
+      /* Sistema Tipográfico */
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Raios e Curvas Escultóricas */
+      --radius-xs: 4px;
+      --radius-sm: 8px;
+      --radius-md: 18px;
+      --radius-lg: 32px;
+      --radius-pill: 9999px;
+
+      /* Transições Editoriais Suaves */
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-smooth: background-color 0.3s var(--ease-editorial), border-color 0.3s var(--ease-editorial), color 0.3s var(--ease-editorial), box-shadow 0.3s var(--ease-editorial);
+      --transition-micro: all 0.25s ease;
+
+      /* Sombras Sutis Orgânicas */
+      --shadow-soft: 0 10px 30px rgba(38, 59, 53, 0.05);
+      --shadow-elevated: 0 20px 48px rgba(38, 59, 53, 0.08);
+      --shadow-sculptural: 0 30px 70px rgba(38, 59, 53, 0.12);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--color-warm-porcelain);
+      color: var(--color-graphite);
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--color-graphite);
+      background-color: var(--color-warm-porcelain);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Textura Analógica Tátil Sutil */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 99998;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-micro);
+    }
+
+    /* Utilitários Tipográficos Editoriais */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--color-forest-ink);
+      letter-spacing: -0.015em;
+    }
+
+    .italic-serif {
+      font-style: italic;
+      font-family: var(--font-serif);
+      font-weight: 400;
+    }
+
+    .editorial-label {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-muted-sage);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .editorial-label::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--color-soft-terracotta);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ==========================================================================
+       02. BOTÕES E COMPONENTES EDITORIAIS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 32px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius-pill);
+      transition: var(--transition-smooth);
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn-forest {
+      background-color: var(--color-forest-ink);
+      color: var(--color-warm-porcelain);
+      border: 1px solid var(--color-forest-ink);
+    }
+
+    .btn-forest:hover {
+      background-color: var(--color-forest-ink-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-terracotta {
+      background-color: var(--color-soft-terracotta);
+      color: var(--color-pure-white);
+      border: 1px solid var(--color-soft-terracotta);
+    }
+
+    .btn-terracotta:hover {
+      background-color: #AA7B64;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(189, 141, 117, 0.3);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--color-forest-ink);
+      border: 1px solid var(--color-forest-ink);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--color-forest-ink);
+      color: var(--color-warm-porcelain);
+      transform: translateY(-2px);
+    }
+
+    .editorial-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--color-forest-ink);
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .editorial-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--color-soft-terracotta);
+      transition: transform 0.3s var(--ease-editorial);
+      transform-origin: right;
+      transform: scaleX(0.4);
+    }
+
+    .editorial-link:hover::after {
+      transform-origin: left;
+      transform: scaleX(1);
+    }
+
+    /* ==========================================================================
+       03. INTERAÇÕES E ACABAMENTO EDITORIAL
+       ========================================================================== */
+    .custom-cursor, .cursor-dot {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       04. HEADER FIXO EDITORIAL
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(245, 241, 233, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--color-border-subtle);
+      transition: var(--transition-smooth);
+    }
+
+    .site-header.scrolled {
+      background: rgba(245, 241, 233, 0.98);
+      box-shadow: 0 4px 20px rgba(38, 59, 53, 0.04);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 88px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--color-forest-ink);
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-muted-sage);
+      margin-top: 3px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-item {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--color-forest-ink);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-item::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--color-forest-ink);
+      transition: width 0.3s var(--ease-editorial);
+    }
+
+    .nav-item:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .instagram-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--color-forest-ink);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border-subtle);
+      background-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .instagram-pill:hover {
+      border-color: var(--color-forest-ink);
+      background-color: var(--color-pale-celadon);
+    }
+
+    /* ==========================================================================
+       05. CINEMATIC HERO COM ASSIMETRIA E "THE ORGANIC DIMENSION"
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      padding-top: 155px;
+      padding-bottom: 110px;
+      overflow: hidden;
+      background-color: var(--color-warm-porcelain);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content {
+      max-width: 640px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 4.8vw, 4.4rem);
+      font-weight: 500;
+      line-height: 1.08;
+      color: var(--color-forest-ink);
+      margin: 22px 0 28px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-title .italic-serif {
+      color: var(--color-forest-ink);
+      font-weight: 400;
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      line-height: 1.72;
+      color: var(--color-graphite);
+      margin-bottom: 40px;
+      max-width: 540px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .hero-credentials-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--color-border-subtle);
+      font-size: 0.82rem;
+      color: var(--color-muted-sage);
+      flex-wrap: wrap;
+    }
+
+    .credential-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-forest-ink);
+      font-weight: 500;
+    }
+
+    .credential-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--color-soft-terracotta);
+    }
+
+    /* Composição Visual do Hero */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       THE ORGANIC DIMENSION (ELEMENTO VISUAL ESCULTÓRICO EXCLUSIVO)
+       ========================================================================== */
+    .organic-dimension-wrapper {
+      position: absolute;
+      top: -40px;
+      right: -30px;
+      width: 125%;
+      height: 125%;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .organic-sculpture {
+      width: 100%;
+      height: 100%;
+      animation: organic-float 12s ease-in-out infinite alternate;
+      filter: drop-shadow(0 20px 40px rgba(38, 59, 53, 0.08));
+    }
+
+    @keyframes organic-float {
+      0% {
+        transform: rotate(0deg) scale(1) translateY(0px);
+      }
+      50% {
+        transform: rotate(2deg) scale(1.02) translateY(-10px);
+      }
+      100% {
+        transform: rotate(-1deg) scale(0.99) translateY(6px);
+      }
+    }
+
+    .hero-image-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sculptural);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      transition: transform 0.8s var(--ease-editorial);
+    }
+
+    .hero-image-frame:hover img {
+      transform: scale(1.035);
+    }
+
+    .hero-vertical-tag {
+      position: absolute;
+      left: -32px;
+      bottom: 40px;
+      z-index: 3;
+      transform: rotate(-90deg);
+      transform-origin: left bottom;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted-sage);
+      white-space: nowrap;
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      bottom: 24px;
+      right: -24px;
+      z-index: 4;
+      background: rgba(245, 241, 233, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 16px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-elevated);
+      max-width: 260px;
+    }
+
+    .floating-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--color-forest-ink);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .floating-card-desc {
+      font-size: 0.78rem;
+      color: var(--color-graphite);
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       06. SEÇÃO EDITORIAL CONCEITUAL: "A ARTE DO AUTOCONHECIMENTO"
+       ========================================================================== */
+    .conceptual-section {
+      background-color: var(--color-forest-ink);
+      color: var(--color-warm-porcelain);
+      padding: 130px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .conceptual-statement {
+      max-width: 900px;
+      margin: 0 auto 90px;
+      text-align: center;
+    }
+
+    .conceptual-statement h2 {
+      font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--color-warm-porcelain);
+      margin-top: 18px;
+    }
+
+    .conceptual-statement h2 .italic-serif {
+      color: var(--color-pale-celadon);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .pillar-item {
+      padding: 36px 30px;
+      border-left: 1px solid rgba(220, 228, 217, 0.25);
+      background: transparent;
+      opacity: 1;
+      transition: border-left-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .pillar-item:hover {
+      border-left-color: var(--color-soft-terracotta);
+      background-color: rgba(220, 228, 217, 0.08);
+    }
+
+    .pillar-num {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-style: italic;
+      color: var(--color-soft-terracotta);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .pillar-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--color-warm-porcelain);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .pillar-desc {
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: rgba(245, 241, 233, 0.85);
+    }
+
+    /* ==========================================================================
+       07. ÁREAS DE CUIDADO TERAPÊUTICO (GRID ASSIMÉTRICO E REFINADO)
+       ========================================================================== */
+    .care-areas-section {
+      padding: 130px 0 120px;
+      background-color: var(--color-warm-porcelain);
+    }
+
+    .care-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 70px;
+      gap: 40px;
+    }
+
+    .care-header-title {
+      font-size: clamp(2.3rem, 3.8vw, 3.3rem);
+      max-width: 620px;
+      line-height: 1.15;
+    }
+
+    .care-header-desc {
+      max-width: 440px;
+      font-size: 1rem;
+      color: var(--color-graphite);
+      line-height: 1.65;
+    }
+
+    .care-editorial-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    .care-row {
+      display: grid;
+      grid-template-columns: 0.2fr 0.8fr 1.2fr 0.4fr;
+      align-items: baseline;
+      padding: 42px 18px;
+      border-bottom: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-xs);
+      opacity: 1;
+      position: relative;
+      transition: background-color 0.25s ease, padding 0.25s ease;
+    }
+
+    .care-row:hover {
+      padding-left: 24px;
+      padding-right: 24px;
+      background-color: var(--color-pale-celadon);
+    }
+
+    .care-num {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--color-soft-terracotta);
+      font-weight: 600;
+    }
+
+    .care-name {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      color: var(--color-forest-ink);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .care-body {
+      font-size: 1rem;
+      color: var(--color-graphite);
+      line-height: 1.7;
+      padding-right: 32px;
+      font-weight: 400;
+    }
+
+    .care-action {
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       08. APRESENTAÇÃO PROFISSIONAL DE IRIS VICARI
+       ========================================================================== */
+    .about-section {
+      background-color: var(--color-pale-celadon);
+      padding: 130px 0;
+      position: relative;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .about-media-col {
+      position: relative;
+    }
+
+    .about-portrait-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      box-shadow: var(--shadow-sculptural);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .about-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+      transition: transform 0.8s var(--ease-editorial);
+    }
+
+    .about-portrait-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .about-stamp {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background-color: var(--color-forest-ink);
+      color: var(--color-warm-porcelain);
+      padding: 20px 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .stamp-text {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .stamp-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-muted-sage);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .about-content-col {
+      padding-left: 10px;
+    }
+
+    .about-name {
+      font-size: clamp(2.6rem, 4vw, 3.6rem);
+      margin: 16px 0 6px;
+      line-height: 1.1;
+    }
+
+    .about-role-sub {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-soft-terracotta);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .about-p {
+      font-size: 1.05rem;
+      line-height: 1.74;
+      color: var(--color-graphite);
+      margin-bottom: 22px;
+    }
+
+    .about-highlight-box {
+      margin: 34px 0;
+      padding: 24px 28px;
+      border-left: 2px solid var(--color-forest-ink);
+      background-color: rgba(255, 255, 255, 0.45);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--color-forest-ink);
+      line-height: 1.5;
+    }
+
+    .about-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       09. COMO FUNCIONA O PERCURSO CLÍNICO
+       ========================================================================== */
+    .process-section {
+      padding: 130px 0;
+      background-color: var(--color-warm-porcelain);
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    .process-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 75px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+
+    .process-step-card {
+      background-color: var(--color-pure-white);
+      padding: 44px 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(38, 59, 53, 0.12);
+      box-shadow: 0 6px 24px rgba(38, 59, 53, 0.04);
+      position: relative;
+      opacity: 1;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .process-step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(38, 59, 53, 0.08);
+      border-color: var(--color-muted-sage);
+    }
+
+    .step-number {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--color-soft-terracotta);
+      margin-bottom: 20px;
+      display: block;
+      line-height: 1;
+    }
+
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      margin-bottom: 14px;
+      color: var(--color-forest-ink);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .step-desc {
+      font-size: 0.98rem;
+      color: var(--color-graphite);
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    /* ==========================================================================
+       10. AGENDAMENTO & CONTATO DIRETO
+       ========================================================================== */
+    .contact-section {
+      padding: 130px 0 140px;
+      background-color: var(--color-warm-porcelain);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    .contact-info-card {
+      background-color: var(--color-pure-white);
+      border-radius: var(--radius-md);
+      padding: 56px 46px;
+      border: 1px solid var(--color-border-subtle);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-title {
+      font-size: 2.2rem;
+      margin: 16px 0 16px;
+      line-height: 1.15;
+    }
+
+    .contact-subtitle {
+      font-size: 1rem;
+      color: var(--color-graphite);
+      margin-bottom: 40px;
+      line-height: 1.65;
+    }
+
+    .contact-details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .contact-row-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-pale-celadon);
+      color: var(--color-forest-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-row-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.8;
+    }
+
+    .contact-row-text strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-muted-sage);
+      margin-bottom: 3px;
+    }
+
+    .contact-row-text span, .contact-row-text a {
+      font-size: 0.96rem;
+      color: var(--color-forest-ink);
+      line-height: 1.5;
+    }
+
+    .contact-cta-card {
+      background-color: var(--color-forest-ink);
+      color: var(--color-warm-porcelain);
+      border-radius: var(--radius-md);
+      padding: 56px 46px;
+      box-shadow: var(--shadow-sculptural);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-cta-card::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(189, 141, 117, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-cta-title {
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      color: var(--color-warm-porcelain);
+      margin-bottom: 18px;
+      line-height: 1.15;
+    }
+
+    .contact-cta-p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: rgba(245, 241, 233, 0.85);
+      margin-bottom: 38px;
+    }
+
+    .btn-contact-lg {
+      width: 100%;
+      padding: 20px 32px;
+      font-size: 1rem;
+    }
+
+    .contact-confidentiality-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: rgba(245, 241, 233, 0.7);
+      margin-top: 22px;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       11. FOOTER EDITORIAL COM AVISO ÉTICO EM SAÚDE MENTAL
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--color-forest-ink);
+      color: var(--color-warm-porcelain);
+      padding: 75px 0 45px;
+      border-top: 1px solid rgba(220, 228, 217, 0.12);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 50px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand h3 {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      color: var(--color-warm-porcelain);
+      margin-bottom: 8px;
+    }
+
+    .footer-tagline {
+      font-size: 0.92rem;
+      color: rgba(245, 241, 233, 0.7);
+      max-width: 420px;
+      line-height: 1.65;
+    }
+
+    .footer-info {
+      font-size: 0.88rem;
+      color: rgba(245, 241, 233, 0.65);
+      line-height: 1.7;
+      text-align: right;
+    }
+
+    .footer-info a {
+      color: var(--color-warm-porcelain);
+      text-decoration: underline;
+    }
+
+    .footer-ethical-notice {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 18px 24px;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: rgba(245, 241, 233, 0.65);
+      margin-bottom: 40px;
+    }
+
+    .footer-ethical-notice strong {
+      color: var(--color-soft-terracotta);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.82rem;
+      color: rgba(245, 241, 233, 0.45);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Botão Flutuante Discreto */
+    .floating-action-btn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 999;
+      background-color: var(--color-forest-ink);
+      color: var(--color-warm-porcelain);
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: var(--transition-smooth);
+    }
+
+    .floating-action-btn:hover {
+      transform: translateY(-4px);
+      background-color: var(--color-forest-ink-light);
+      box-shadow: var(--shadow-sculptural);
+    }
+
+    .pulse-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--color-soft-terracotta);
+      box-shadow: 0 0 8px var(--color-soft-terracotta);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVIDADE & MOBILE ART DIRECTION
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .header-nav {
+        display: none;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+      .hero-content {
+        max-width: 100%;
+      }
+      .hero-visual {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .care-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .care-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .care-action {
+        text-align: left;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+      .about-media-col {
+        max-width: 440px;
+        margin: 0 auto;
+      }
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-info {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        padding-top: 120px;
+        padding-bottom: 70px;
+      }
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      .hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-ctas .btn {
+        width: 100%;
+      }
+      .hero-floating-card {
+        right: 0;
+        bottom: -20px;
+      }
+      .contact-info-card, .contact-cta-card {
+        padding: 38px 24px;
+      }
+      .custom-cursor, .cursor-dot {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       13. PREFERS-REDUCED-MOTION
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.001s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001s !important;
+      }
+      .custom-cursor, .cursor-dot {
+        display: none !important;
+      }
+      .organic-sculpture {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER FIXO
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+        <!-- Nome & Identidade Editorial -->
+        <a href="#hero" class="brand" aria-label="Iris Vicari Psicologia">
+          <span class="brand-name">Iris Vicari</span>
+          <span class="brand-sub">PSICOLOGIA • RIBEIRÃO PRETO</span>
+        </a>
+
+        <!-- Menu Editorial com Navegação Suave -->
+        <nav class="header-nav" aria-label="Navegação editorial">
+          <a href="#conceito" class="nav-item">O Espaço</a>
+          <a href="#areas" class="nav-item">Áreas de Cuidado</a>
+          <a href="#sobre" class="nav-item">Sobre Iris</a>
+          <a href="#percurso" class="nav-item">Percurso Clínico</a>
+          <a href="#contato" class="nav-item">Contato</a>
+        </nav>
+
+        <!-- Ações: Perfil no Instagram + Agendamento -->
+        <div class="header-actions">
+          <a href="https://www.instagram.com/psicoirisvicari/" target="_blank" rel="noopener noreferrer" class="instagram-pill" aria-label="Instagram de Iris Vicari">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="2"/>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke-width="2"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2"/>
+            </svg>
+            <span>@psicoirisvicari</span>
+          </a>
+
+          <a href="#contato" class="btn btn-forest btn-micro-interact">
+            <span>Iniciar Conversa</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         CINEMATIC HERO (COM "THE ORGANIC DIMENSION")
+         ========================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+
+          <!-- Coluna Textual Editorial -->
+          <div class="hero-content">
+            <span class="editorial-label">Psicologia Clínica • Ribeirão Preto & Online</span>
+
+            <!-- Suggested Headline Refinada Editorialmente -->
+            <h1 class="hero-title">
+              Um espaço para <span class="italic-serif">compreender sua história</span> e construir novas possibilidades.
+            </h1>
+
+            <p class="hero-subtitle">
+              A psicoterapia como um encontro de acolhimento e clareza. Um convite para desacelerar o ruído cotidiano, investigar padrões emocionais e reconstruir a relação consigo mesmo com ética, respeito e sensibilidade.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#contato" class="btn btn-forest btn-micro-interact">
+                <span>Agendar Sessão Inicial</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+
+              <a href="#conceito" class="editorial-link">
+                <span>Conhecer a Abordagem</span>
+              </a>
+            </div>
+
+            <!-- Credenciais Reais & Verificadas -->
+            <div class="hero-credentials-row">
+              <div class="credential-item">
+                <span class="credential-dot"></span>
+                <span>Iris Vicari • Psicóloga</span>
+              </div>
+              <div class="credential-item">
+                <span class="credential-dot"></span>
+                <span>Ribeirão Preto, SP</span>
+              </div>
+              <div class="credential-item">
+                <span class="credential-dot"></span>
+                <span>Atendimento Presencial & Online</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Visual com a Escultura "The Organic Dimension" -->
+          <div class="hero-visual interactive-reveal">
+
+            <!-- THE ORGANIC DIMENSION (Geometria Escultórica Vetorial em Múltiplas Camadas) -->
+            <div class="organic-dimension-wrapper" aria-hidden="true">
+              <svg class="organic-sculpture" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Camada 1: Fluidez Celadon -->
+                <path d="M430 250C430 355 350 435 245 435C140 435 65 350 65 245C65 140 145 65 250 65C355 65 430 145 430 250Z" fill="var(--color-pale-celadon)" fill-opacity="0.55"/>
+                <!-- Camada 2: Contorno Orgânico Sage -->
+                <path d="M395 240C405 325 330 405 240 395C150 385 85 315 95 230C105 145 180 85 270 95C360 105 385 155 395 240Z" fill="var(--color-muted-sage)" fill-opacity="0.25"/>
+                <!-- Camada 3: Linha de Tensão Terracotta -->
+                <path d="M120 280C140 180 230 130 310 160C390 190 410 300 330 360C250 420 100 380 120 280Z" stroke="var(--color-soft-terracotta)" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.6"/>
+                <!-- Camada 4: Núcleo de Profundidade Forest Ink -->
+                <circle cx="250" cy="250" r="130" stroke="var(--color-forest-ink)" stroke-width="1" opacity="0.18"/>
+              </svg>
+            </div>
+
+            <div class="hero-vertical-tag">
+              [ Acolhimento • Singularidade • Escuta ]
+            </div>
+
+            <!-- Enquadramento Fotográfico Editorial -->
+            <div class="hero-image-frame">
+              <img src="assets/iris-vicari-clinica.webp" alt="Iris Vicari, psicóloga clínica em Ribeirão Preto" width="420" height="525" loading="eager">
+            </div>
+
+            <!-- Card Flutuante com Micro-conteúdo -->
+            <div class="hero-floating-card">
+              <div class="floating-card-title">Espaço Protegido</div>
+              <p class="floating-card-desc">Sessões individuais pautadas pela ética, sigilo profissional e respeito ao seu tempo interno.</p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SEÇÃO EDITORIAL CONCEITUAL: "A ARTE DO AUTOCONHECIMENTO"
+         ========================================================================== -->
+    <section class="conceptual-section" id="conceito">
+      <div class="container">
+        <div class="conceptual-statement">
+          <span class="editorial-label" style="color: var(--color-pale-celadon);">Dimensão Terapêutica</span>
+          <h2>
+            Não se trata de consertar quem você é, mas de <span class="italic-serif">desvelar as camadas</span> que se acumularam pelo caminho.
+          </h2>
+        </div>
+
+        <!-- 3 Pilares Conceituais com Grid Assimétrico -->
+        <div class="pillars-grid">
+          <article class="pillar-item">
+            <span class="pillar-num">01</span>
+            <h3 class="pillar-title">O Solo Seguro</h3>
+            <p class="pillar-desc">
+              Um ambiente onde a vulnerabilidade encontra refúgio. A garantia inegociável de sigilo e acolhimento para que você possa falar sobre o que raramente encontra espaço no cotidiano.
+            </p>
+          </article>
+
+          <article class="pillar-item">
+            <span class="pillar-num">02</span>
+            <h3 class="pillar-title">A Investigação Lúcida</h3>
+            <p class="pillar-desc">
+              O exame atento de padrões relacionais, crenças aprendidas e dores silenciosas. Dar nome ao que você sente é o primeiro passo para desarmar a angústia e recuperar o fôlego.
+            </p>
+          </article>
+
+          <article class="pillar-item">
+            <span class="pillar-num">03</span>
+            <h3 class="pillar-title">A Autonomia Possível</h3>
+            <p class="pillar-desc">
+              O objetivo final não é a dependência do terapeuta, mas a consolidação de recursos próprios para que você possa tomar decisões mais autênticas e habitar sua vida com presença.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         ÁREAS DE CUIDADO TERAPÊUTICO (COMPOSIÇÃO EM LISTA EDITORIAL)
+         ========================================================================== -->
+    <section class="care-areas-section" id="areas">
+      <div class="container">
+        <div class="care-header">
+          <div>
+            <span class="editorial-label">Âmbitos de Atenção</span>
+            <h2 class="care-header-title">
+              Cuidado dedicado para as travessias da mente e do coração.
+            </h2>
+          </div>
+          <p class="care-header-desc">
+            Atendimento direcionado a jovens e adultos que buscam amparo para lidar com crises agudas, transições difíceis ou o desejo profundo de autoconhecimento.
+          </p>
+        </div>
+
+        <div class="care-editorial-list">
+
+          <!-- Área 01 -->
+          <div class="care-row">
+            <span class="care-num">01</span>
+            <h3 class="care-name">Ansiedade & Sobrecarga</h3>
+            <p class="care-body">
+              Mapeamento dos disparadores mentais, regulação do sistema nervoso, quebra de ruminações exaustivas e ferramentas para desacelerar o ritmo interno.
+            </p>
+            <div class="care-action">
+              <a href="#contato" class="editorial-link">Consultar</a>
+            </div>
+          </div>
+
+          <!-- Área 02 -->
+          <div class="care-row">
+            <span class="care-num">02</span>
+            <h3 class="care-name">Depressão & Vazio</h3>
+            <p class="care-body">
+              Acolhimento da tristeza crônica, investigação da perda de vitalidade e reconstrução gradativa de sentido, respeito aos dias difíceis e restauração da esperança.
+            </p>
+            <div class="care-action">
+              <a href="#contato" class="editorial-link">Consultar</a>
+            </div>
+          </div>
+
+          <!-- Área 03 -->
+          <div class="care-row">
+            <span class="care-num">03</span>
+            <h3 class="care-name">Vínculos & Limites</h3>
+            <p class="care-body">
+              Compreensão de dinâmicas relacionais repetitivas, dependência emocional, términos dolorosos e o aprendizado libertador de sustentar limites saudáveis.
+            </p>
+            <div class="care-action">
+              <a href="#contato" class="editorial-link">Consultar</a>
+            </div>
+          </div>
+
+          <!-- Área 04 -->
+          <div class="care-row">
+            <span class="care-num">04</span>
+            <h3 class="care-name">Luto & Transições</h3>
+            <p class="care-body">
+              Elaboração de perdas significativas, separações, mudanças de ciclo e momentos de ruptura onde o chão parece faltar e o futuro exige reinvenção.
+            </p>
+            <div class="care-action">
+              <a href="#contato" class="editorial-link">Consultar</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         APRESENTAÇÃO PROFISSIONAL DE IRIS VICARI
+         ========================================================================== -->
+    <section class="about-section" id="sobre">
+      <div class="container">
+        <div class="about-grid">
+
+          <!-- Retrato com Estampa Editorial -->
+          <div class="about-media-col interactive-reveal">
+            <div class="about-portrait-frame">
+              <img src="assets/iris-vicari-retrato.webp" alt="Iris Vicari, psicóloga em Ribeirão Preto" width="440" height="550" loading="lazy">
+            </div>
+
+            <div class="about-stamp">
+              <span class="stamp-text">Iris Vicari</span>
+              <span class="stamp-sub">Psicóloga Clínica • SP</span>
+            </div>
+          </div>
+
+          <!-- Texto de Apresentação Verídico e Preciso -->
+          <div class="about-content-col">
+            <span class="editorial-label">A Profissional</span>
+            <h2 class="about-name">Iris Vicari</h2>
+            <div class="about-role-sub">Psicologia • Ribeirão Preto & Online</div>
+
+            <p class="about-p">
+              Minha atuação clínica nasce da convicção de que cada indivíduo merece um espaço onde sua história seja acolhida em sua integridade, sem pré-julgamentos, pressa ou fórmulas genéricas.
+            </p>
+
+            <p class="about-p">
+              Em consultório em Ribeirão Preto ou através do atendimento online para pacientes de diversas localidades, meu trabalho é caminhar ao seu lado no desvelar dos seus nós emocionais, auxiliando a transformar angústias paralisantes em consciência e discernimento.
+            </p>
+
+            <div class="about-highlight-box">
+              “A escuta sensível não apaga a dor do outro, mas oferece o apoio necessário para que ela possa ser sentida, compreendida e transformada.”
+            </div>
+
+            <div class="about-actions">
+              <a href="#contato" class="btn btn-forest btn-micro-interact">
+                <span>Agendar Sessão</span>
+              </a>
+
+              <a href="https://www.instagram.com/psicoirisvicari/" target="_blank" rel="noopener noreferrer" class="editorial-link">
+                <span>Acompanhar @psicoirisvicari</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         O PERCURSO CLÍNICO (COMO FUNCIONA O PROCESSO)
+         ========================================================================== -->
+    <section class="process-section" id="percurso">
+      <div class="container">
+        <div class="process-header">
+          <span class="editorial-label">Passo a Passo</span>
+          <h2 style="font-size: clamp(2.2rem, 3.8vw, 3.2rem); margin-top: 14px;">
+            Como iniciamos o trabalho conjunto.
+          </h2>
+          <p style="font-size: 1.05rem; color: var(--color-graphite); margin-top: 14px;">
+            A psicoterapia é um processo contínuo e colaborativo, estruturado com clareza e previsibilidade desde o primeiro contato.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step-card">
+            <span class="step-number">I</span>
+            <h3 class="step-title">Contato Inicial</h3>
+            <p class="step-desc">
+              Uma conversa breve e acolhedora pelo WhatsApp para compreender suas demandas principais, alinhar a preferência de modalidade (online ou presencial em Ribeirão Preto) e esclarecer dúvidas.
+            </p>
+          </div>
+
+          <div class="process-step-card">
+            <span class="step-number">II</span>
+            <h3 class="step-title">Primeira Sessão</h3>
+            <p class="step-desc">
+              Um encontro dedicado a aprofundar suas queixas, conhecer sua história de vida e estabelecer o contrato terapêutico fundamentado no sigilo estrito e na confiança mútua.
+            </p>
+          </div>
+
+          <div class="process-step-card">
+            <span class="step-number">III</span>
+            <h3 class="step-title">Desenvolvimento</h3>
+            <p class="step-desc">
+              Sessões regulares de 50 minutos com periodicidade semanal. Um percurso contínuo de escuta, reflexão e fortalecimento de recursos internos para a sua vida cotidiana.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         AGENDAMENTO & CONTATO DIRETO
+         ========================================================================== -->
+    <section class="contact-section" id="contato">
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- Card de Informações e Localização -->
+          <div class="contact-info-card">
+            <div>
+              <span class="editorial-label">Atendimento</span>
+              <h2 class="contact-title">Inicie sua conversa.</h2>
+              <p class="contact-subtitle">
+                Para consultar horários disponíveis, valores e modalidades de atendimento, envie uma mensagem direta.
+              </p>
+
+              <div class="contact-details-list">
+                <!-- Localização em Ribeirão Preto -->
+                <div class="contact-row">
+                  <div class="contact-row-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                    </svg>
+                  </div>
+                  <div class="contact-row-text">
+                    <strong>Localização</strong>
+                    <span>Ribeirão Preto, São Paulo — Atendimento Presencial</span>
+                  </div>
+                </div>
+
+                <!-- Modalidade Online -->
+                <div class="contact-row">
+                  <div class="contact-row-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/>
+                    </svg>
+                  </div>
+                  <div class="contact-row-text">
+                    <strong>Terapia Online</strong>
+                    <span>Plataforma segura para pacientes do Brasil e exterior</span>
+                  </div>
+                </div>
+
+                <!-- Instagram -->
+                <div class="contact-row">
+                  <div class="contact-row-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                      <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                  </div>
+                  <div class="contact-row-text">
+                    <strong>Instagram Oficial</strong>
+                    <a href="https://www.instagram.com/psicoirisvicari/" target="_blank" rel="noopener noreferrer">@psicoirisvicari</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p style="font-size: 0.85rem; color: var(--color-muted-sage);">
+                Atendimentos individuais com horários previamente acordados.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card de Ação Principal em Forest Ink -->
+          <div class="contact-cta-card">
+            <span class="editorial-label" style="color: var(--color-soft-terracotta);">Agendamento</span>
+            <h2 class="contact-cta-title">
+              Pronto para iniciar sua travessia?
+            </h2>
+            <p class="contact-cta-p">
+              Você não precisa saber exatamente o que falar para começar. O espaço terapêutico existe para organizar o que hoje parece confuso.
+            </p>
+
+            <a href="https://wa.me/5516997428800?text=Olá,%20Iris!%20Gostaria%20de%20conversar%20sobre%20horários%20e%20agendamento%20de%20sessão." target="_blank" rel="noopener noreferrer" class="btn btn-terracotta btn-contact-lg btn-micro-interact">
+              <span>Falar no WhatsApp com Iris Vicari</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+
+            <div class="contact-confidentiality-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              </svg>
+              <span>Total discrição e sigilo ético</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER EDITORIAL COM AVISO ÉTICO EM SAÚDE MENTAL
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>Iris Vicari</h3>
+          <p class="footer-tagline">
+            Psicologia clínica orientada pela singularidade humana, escuta acolhedora e compromisso ético. Atendimento em Ribeirão Preto, SP e Online.
+          </p>
+        </div>
+
+        <div class="footer-info">
+          <p><strong>Iris Vicari</strong> — Psicóloga</p>
+          <p>Ribeirão Preto, São Paulo, Brasil</p>
+          <p>Instagram: <a href="https://www.instagram.com/psicoirisvicari/" target="_blank" rel="noopener noreferrer">@psicoirisvicari</a></p>
+        </div>
+      </div>
+
+      <!-- Aviso Ético em Saúde Mental (Padrão de Responsabilidade) -->
+      <div class="footer-ethical-notice">
+        <strong>Aviso Importante:</strong> Este website não se destina ao atendimento de emergências psiquiátricas imediatas. Se você ou alguém que você conhece está vivenciando sofrimento agudo com risco de vida, ligue gratuitamente para o <strong>CVV (Centro de Valorização da Vida) no telefone 188</strong> (disponível 24 horas por dia) ou procure o serviço de emergência médica hospitalar mais próximo.
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © 2026 Iris Vicari. Todos os direitos reservados.
+        </div>
+        <div>
+          Psicoterapia Clínica • Ribeirão Preto & Online
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       BOTÃO FLUTUANTE DE WHATSAPP DISCRETO E EDITORIAL
+       ========================================================================== -->
+  <a href="https://wa.me/5516997428800?text=Olá,%20Iris!%20Gostaria%20de%20informações%20sobre%20atendimento%20psicológico." target="_blank" rel="noopener noreferrer" class="floating-action-btn" aria-label="Contato direto no WhatsApp">
+    <span class="pulse-indicator"></span>
+    <span>Agendamento</span>
+  </a>
+
+  <!-- ==========================================================================
+       GSAP 3 & MOTION SCRIPTS
+       ========================================================================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ------------------------------------------------------------------------
+         1. HEADER BLUR & ELEVATION NO SCROLL
+         ------------------------------------------------------------------------ */
+      const siteHeader = document.getElementById('siteHeader');
+      if (siteHeader) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 40) {
+            siteHeader.classList.add('scrolled');
+          } else {
+            siteHeader.classList.remove('scrolled');
+          }
+        }, { passive: true });
+      }
+
+      /* ------------------------------------------------------------------------
+         2. MOTION DESIGN SYSTEM: GSAP & SCROLLTRIGGER
+         ------------------------------------------------------------------------ */
+      if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) {
+        try {
+          gsap.registerPlugin(ScrollTrigger);
+
+          // Revelação Suave do Hero (com remoção obrigatória de estilos inline ao finalizar)
+          gsap.fromTo('.hero-content > *',
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.9,
+              stagger: 0.12,
+              ease: 'power2.out',
+              clearProps: 'all'
+            }
+          );
+
+          gsap.fromTo('.hero-visual',
+            { opacity: 0, scale: 0.98 },
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 1.0,
+              ease: 'power2.out',
+              delay: 0.15,
+              clearProps: 'all'
+            }
+          );
+
+          // Revelação dos Pilares Conceituais com ScrollTrigger.batch individual
+          ScrollTrigger.batch('.pillar-item', {
+            start: 'top 88%',
+            once: true,
+            onEnter: (batch) => {
+              gsap.fromTo(batch,
+                { y: 25, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.7,
+                  stagger: 0.12,
+                  ease: 'power2.out',
+                  clearProps: 'all'
+                }
+              );
+            }
+          });
+
+          // Revelação das Áreas de Cuidado com ScrollTrigger.batch individual
+          ScrollTrigger.batch('.care-row', {
+            start: 'top 90%',
+            once: true,
+            onEnter: (batch) => {
+              gsap.fromTo(batch,
+                { y: 20, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.6,
+                  stagger: 0.1,
+                  ease: 'power2.out',
+                  clearProps: 'all'
+                }
+              );
+            }
+          });
+
+          // Revelação dos Cards do Percurso com ScrollTrigger.batch individual
+          ScrollTrigger.batch('.process-step-card', {
+            start: 'top 88%',
+            once: true,
+            onEnter: (batch) => {
+              gsap.fromTo(batch,
+                { y: 25, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.7,
+                  stagger: 0.14,
+                  ease: 'power2.out',
+                  clearProps: 'all'
+                }
+              );
+            }
+          });
+
+          // Recálculo ao carregar completamente imagens e fontes
+          window.addEventListener('load', () => {
+            ScrollTrigger.refresh();
+          });
+        } catch (err) {
+          console.warn('Motion enhancements skipped:', err);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
